@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Health Symptom Checker</title>
+
+    <style>
+      body {
+    font-family: Arial;
+    background: url('/static/bckg.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    margin: 0;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;   /* IMPORTANT */
+    align-items: center;      /* center horizontally only */
+    padding-top: 50px;
+     }
+
+
+    .container {
+    width: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+}
+
+        h2 {
+            color: #333;
+        }
+
+        .symptoms {
+            text-align: left;
+            max-height: 300px;
+            overflow-y: scroll;
+            margin: 20px 0;
+        }
+
+        button {
+            background: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 20px;
+            color: #007BFF;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>AI Health Symptom Checker 🩺</h2>
+
+    <form action="/predict" method="POST">
+
+        <div class="symptoms">
+            {% for symptom in symptoms %}
+                <input type="checkbox" name="{{ symptom }}" value="1">
+                {{ symptom.replace("_", " ").title() }}<br>
+            {% endfor %}
+        </div>
+
+        <button type="submit">Predict Disease</button>
+    </form>
+
+{% if result %}
+<div class="result-box">
+    <h3>Prediction Result</h3>
+    <p><strong>Disease:</strong> {{ result }}</p>
+    <p><strong>Description:</strong> {{ description }}</p>
+</div>
+{% endif %}
+
+</div>
+
+</body>
+</html>
